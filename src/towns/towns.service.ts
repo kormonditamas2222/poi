@@ -5,7 +5,7 @@ import { PrismaService } from '../prisma/prisma.service.js';
 
 @Injectable()
 export class TownsService {
-  constructor(private readonly db: PrismaService) {}
+  constructor(private readonly db: PrismaService) { }
   create(createTownDto: CreateTownDto) {
     return this.db.town.create({
       data: createTownDto
@@ -17,17 +17,26 @@ export class TownsService {
   }
 
   findOne(id: number) {
-    return this.db.town.findFirstOrThrow({where: {id}});
+    return this.db.town.findFirstOrThrow({
+      where: { id },
+      include: {
+        pois: {
+          include: {
+            type: true
+          }
+        }
+      }
+    });
   }
 
   update(id: number, updateTownDto: UpdateTownDto) {
     return this.db.town.update({
       data: updateTownDto,
-      where: {id}
+      where: { id }
     });
   }
 
   remove(id: number) {
-    return this.db.town.delete({where: {id}})
+    return this.db.town.delete({ where: { id } })
   }
 }

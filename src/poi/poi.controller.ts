@@ -2,6 +2,7 @@ import { Controller, Get, Post, Body, Patch, Param, Delete } from '@nestjs/commo
 import { PoiService } from './poi.service.js';
 import { CreatePoiDto } from './dto/create-poi.dto.js';
 import { UpdatePoiDto } from './dto/update-poi.dto.js';
+import { FavoriteDto } from './dto/favorite.dto.js';
 
 @Controller('poi')
 export class PoiController {
@@ -10,6 +11,11 @@ export class PoiController {
   @Post()
   create(@Body() createPoiDto: CreatePoiDto) {
     return this.poiService.create(createPoiDto);
+  }
+
+  @Post(':id/favorite')
+  favoritePoi(@Param('id') poiId: string, @Body() body: FavoriteDto) {
+    return this.poiService.favoritePoi(+poiId, body.userId)
   }
 
   @Get()
