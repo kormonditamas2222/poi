@@ -7,22 +7,25 @@ import { PrismaService } from '../prisma/prisma.service.js';
 export class PoiService {
   constructor(private readonly db: PrismaService) {}
   create(createPoiDto: CreatePoiDto) {
-    return 'This action adds a new poi';
+    return this.db.poi.create({data: createPoiDto});
   }
 
   findAll() {
-    return `This action returns all poi`;
+    return this.db.poi.findMany();
   }
 
   findOne(id: number) {
-    return `This action returns a #${id} poi`;
+    return this.db.poi.findFirstOrThrow({where: {id}});
   }
 
   update(id: number, updatePoiDto: UpdatePoiDto) {
-    return `This action updates a #${id} poi`;
+    return this.db.poi.update({
+      data: updatePoiDto,
+      where: {id}
+    })
   }
 
   remove(id: number) {
-    return `This action removes a #${id} poi`;
+    return this.db.poi.delete({where: {id}})
   }
 }
